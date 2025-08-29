@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guardian Atlas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+        }
+        .logo-container {
+            margin-bottom: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo-container img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+        p.subtitle {
+            font-size: 1em;
+            color: #666;
+            margin-top: 0;
+        }
+        .ai-prediction {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #28a745;
+            font-size: 1.1em;
+        }
+        .button {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        .btn-sos {
+            background-color: #dc3545;
+        }
+        .btn-sos:hover {
+            background-color: #c82333;
+        }
+        .btn-helplines {
+            background-color: #17a2b8;
+        }
+        .btn-helplines:hover {
+            background-color: #138496;
+        }
+        .btn-message {
+            background-color: #ffc107;
+        }
+        .btn-message:hover {
+            background-color: #e0a800;
+        }
+        .contacts-container {
+            text-align: left;
+            margin-bottom: 10px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        .contacts-container p {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .contacts-container label {
+            display: block;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        .sent-status {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .helpline-link {
+            display: block;
+            margin: 8px 0;
+            padding: 12px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+        .helpline-link:hover {
+            background-color: #dee2e6;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="https://i.postimg.cc/N0nvqbPD/Chat-GPT-Image-Aug-20-2025-07-29-17-PM.png" alt="Guardian Atlas Logo">
+            <h1>Guardian Atlas</h1>
+        </div>
+        <p class="subtitle">Your proactive safety companion.</p>
+
+        <div class="ai-prediction">
+            AI Prediction: Based on data, your current area is **Low-Risk**.
+        </div>
+
+        <button id="sosButton" class="button btn-sos">SOS</button>
+        <button id="helplinesButton" class="button btn-helplines">Nearby Helplines</button>
+
+        <div class="contacts-container">
+            <p>Select contacts to message:</p>
+            <label><input type="checkbox" name="contact" value="mom@example.com"> Mom</label>
+            <label><input type="checkbox" name="contact" value="dad@example.com"> Dad</label>
+            <label><input type="checkbox" name="contact" value="auntie@example.com"> Auntie</label>
+        </div>
+        <button id="messageButton" class="button btn-message">Send Message</button>
+        <div id="sentStatus" class="sent-status">Message Sent!</div>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modal-content-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const sosButton = document.getElementById('sosButton');
+        const helplinesButton = document.getElementById('helplinesButton');
+        const messageButton = document.getElementById('messageButton');
+        const sentStatus = document.getElementById('sentStatus');
+        const modal = document.getElementById('myModal');
+        const closeButton = document.getElementsByClassName('close-button')[0];
+        const modalText = document.getElementById('modal-content-text');
+
+        // Function to open the modal
+        function openModal(title, message) {
+            modalText.innerHTML = `<h2>${title}</h2><div>${message}</div>`;
+            modal.style.display = "flex";
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        closeButton.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        sosButton.addEventListener('click', function() {
+            openModal("SOS Activated!", "An alert has been sent to local authorities.");
+        });
+
+        helplinesButton.addEventListener('click', function() {
+            const helplinesHtml = `
+                <h3>Nearby Helplines:</h3>
+                <a href="tel:100" class="helpline-link">Police: 100</a>
+                <a href="tel:108" class="helpline-link">Ambulance: 108</a>
+                <a href="tel:1091" class="helpline-link">Women Helpline: 1091</a>
+            `;
+            openModal("Emergency Contacts", helplinesHtml);
+        });
+
+        messageButton.addEventListener('click', function() {
+            const checkboxes = document.querySelectorAll('input[name="contact"]:checked');
+            if (checkboxes.length === 0) {
+                openModal("Error", "Please select at least one contact to send a message to.");
+                return;
+            }
+
+            const recipients = Array.from(checkboxes).map(cb => cb.value).join(',');
+            const message = "Emergency! I need help. Please contact authorities.";
+            
+            // Simulating sending a message
+            const mailtoLink = `mailto:${recipients}?subject=Emergency!&body=${encodeURIComponent(message)}`;
+            
+            // This line opens the user's email client
+            window.location.href = mailtoLink;
+            
+            // Show "sent" status after a brief delay
+            sentStatus.style.display = "block";
+            setTimeout(() => {
+                sentStatus.style.display = "none";
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
